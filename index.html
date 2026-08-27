@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EduTrack ERP attendance management portal">
+  <title>EduTrack ERP | Attendance Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section class="login-screen" id="loginScreen">
+    <div class="login-panel">
+      <div class="login-brand"><div class="logo-icon">E</div><span>EDUTRACK ERP</span><i>SECURE</i></div>
+      <div class="login-shield"><span>◆</span></div>
+      <p class="login-kicker">SECURE ACCESS</p>
+      <h1>Welcome back</h1>
+      <p class="login-copy">Enter your password to open the attendance portal.</p>
+      <form id="loginForm">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter password" autocomplete="current-password" required>
+        <p class="login-error" id="loginError" role="alert"></p>
+        <button class="primary-btn login-btn" type="submit"><span>Unlock ERP</span><b>→</b></button>
+      </form>
+      <small class="password-hint">Password: Ayush</small>
+    </div>
+  </section>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="logo"><div class="logo-icon">E</div><div><h2>EduTrack</h2><span>ERP PORTAL</span></div></div>
+      <nav>
+        <p class="menu-title">MAIN MENU</p>
+        <button class="nav-btn active" data-page="dashboard"><span>▦</span>Dashboard</button>
+        <button class="nav-btn" data-page="students"><span>♙</span>Students</button>
+        <button class="nav-btn" data-page="attendance"><span>✓</span>Attendance</button>
+        <button class="nav-btn" data-page="subjects"><span>▤</span>Subjects</button>
+        <button class="nav-btn" data-page="faculty"><span>♙</span>Faculty</button>
+        <button class="nav-btn" data-page="timetable"><span>◷</span>Timetable</button>
+        <button class="nav-btn" data-page="notes"><span>▱</span>College Notes</button>
+        <button class="nav-btn" data-page="marks"><span>▤</span>Test Marks</button>
+        <button class="nav-btn" data-page="holidays"><span>▦</span>Semester Holidays</button>
+        <p class="menu-title">REPORTS</p>
+        <button class="nav-btn" data-page="reports"><span>▥</span>Attendance Reports</button>
+      </nav>
+      <div class="sidebar-bottom"><button class="nav-btn" id="settingsBtn"><span>⚙</span>Settings</button><div class="profile-mini"><div class="avatar">AT</div><div><b>Admin</b><small>Administrator</small></div></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="heading"><button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button><h1 id="pageTitle">Dashboard</h1><p id="pageSubtitle">Welcome back, Administrator</p></div><div class="top-actions"><div class="live-clock"><span>LOCAL TIME</span><strong id="liveClock">--:--:--</strong></div><button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">◐</button><button class="icon-btn notification" id="notificationBtn" aria-label="Notifications">♧<i>3</i></button><div class="admin-profile"><div class="avatar">AT</div><div><b>Ayush Trivedi</b><small>Administrator</small></div></div></div></header>
+      <section id="dashboard" class="page active-page">
+        <div class="hero"><div class="hero-copy"><span class="badge">ACADEMIC YEAR 2026–27</span><h2>College Attendance Overview</h2><p>Monitor student attendance, academic performance and daily activities.</p><div class="hero-status"><i></i><span>Live campus data</span><b>Updated now</b></div></div><div class="hero-icon-wrap"><div class="hero-icon">✦</div><span>82.5%<small>attendance</small></span></div></div>
+        <div class="stats-grid"><div class="stat-card"><div class="stat-icon blue">♙</div><div><span>Total Students</span><h2 id="totalStudents">120</h2><small class="positive">↑ 8% this month</small></div></div><div class="stat-card"><div class="stat-icon green">✓</div><div><span>Present Today</span><h2 id="presentToday">96</h2><small class="positive">80% attendance</small></div></div><div class="stat-card"><div class="stat-icon red">!</div><div><span>Absent Today</span><h2 id="absentToday">24</h2><small class="negative">20% absent</small></div></div><div class="stat-card"><div class="stat-icon purple">%</div><div><span>Average Attendance</span><h2 id="avgAttendance">82.5%</h2><small class="positive">↑ 2.4% this month</small></div></div><div class="stat-card finance-card"><div class="stat-icon fine">₹</div><div><span>Student Fine</span><h2>₹2,500</h2><small class="negative">Pending payment</small></div></div><div class="stat-card finance-card"><div class="stat-icon fee">₹</div><div><span>College Fee</span><h2>₹45,000</h2><small class="positive">Paid this semester</small></div></div></div>
+        <div class="dashboard-grid"><div class="card attendance-chart"><div class="card-header"><div><h3>Attendance Overview</h3><p>Weekly attendance statistics</p></div><div class="chart-tools"><span class="pulse-label"><i></i>WEEKLY PULSE</span><select id="chartFilter"><option>Last 7 Days</option><option>Last 30 Days</option></select></div></div><div class="chart"><div class="y-labels"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div><div class="bars" id="bars"><div class="bar-item"><div class="bar" style="height:78%"></div><span>Mon</span></div><div class="bar-item"><div class="bar" style="height:84%"></div><span>Tue</span></div><div class="bar-item"><div class="bar" style="height:72%"></div><span>Wed</span></div><div class="bar-item"><div class="bar" style="height:89%"></div><span>Thu</span></div><div class="bar-item"><div class="bar" style="height:82%"></div><span>Fri</span></div><div class="bar-item"><div class="bar" style="height:91%"></div><span>Sat</span></div></div></div></div><div class="card status-card"><div class="card-header"><div><h3>Attendance Status</h3><p>Today's overview</p></div><span class="status-live">LIVE</span></div><div class="donut-container"><div class="donut"><div><strong id="donutPercent">80%</strong><span>Present</span></div></div><div class="legend"><div><i class="green-dot"></i><span>Present</span><b id="legendPresent">96</b></div><div><i class="red-dot"></i><span>Absent</span><b id="legendAbsent">24</b></div><div><i class="yellow-dot"></i><span>Leave</span><b>5</b></div></div></div></div></div>
+        <div class="card recent-attendance"><div class="card-header"><div><h3>Recent Attendance</h3><p>Latest student attendance records</p></div><button class="outline-btn" data-page-link="attendance">View All →</button></div><div class="table-wrapper"><table><thead><tr><th>Student</th><th>Roll No.</th><th>Class</th><th>Date</th><th>Status</th><th>Time</th><th>Action</th></tr></thead><tbody id="recentTable"></tbody></table></div></div>
+      </section>
+      <section id="students" class="page"><div class="page-tools"><div><h2>Students</h2><p>Manage all registered students</p></div><button class="primary-btn" id="addStudentBtn">+ Add Student</button></div><div class="card"><div class="search-row"><input type="search" id="studentSearch" placeholder="Search student by name or roll number..."><select id="classFilter"><option>All Classes</option><option>B.Tech CSE</option><option>B.Tech ECE</option><option>BBA</option><option>B.Pharm</option></select></div><div class="table-wrapper"><table><thead><tr><th>Student</th><th>Roll No.</th><th>Course</th><th>Attendance</th><th>Status</th><th>Action</th></tr></thead><tbody id="studentTable"></tbody></table></div></div></section>
+      <section id="attendance" class="page"><div class="page-tools"><div><h2>Attendance Management</h2><p>Mark and monitor daily attendance</p></div><button class="primary-btn" id="saveAttendanceBtn">✓ Save Attendance</button></div><div class="attendance-controls card"><div><label for="attendanceDate">Date</label><input type="date" id="attendanceDate"></div><div><label for="attendanceClass">Class</label><select id="attendanceClass"><option>B.Tech CSE - 2nd Year</option><option>B.Tech CSE - 1st Year</option><option>B.Tech ECE - 2nd Year</option></select></div><div><label for="subject">Subject</label><select id="subject"><option>Data Structures</option><option>Operating System</option><option>DBMS</option><option>Computer Networks</option></select></div></div><div class="card"><div class="card-header"><div><h3>Mark Attendance</h3><p>Choose a status for each student</p></div><div class="attendance-summary">Present: <b id="markPresent">0</b> &nbsp; Absent: <b id="markAbsent">0</b></div></div><div class="table-wrapper"><table><thead><tr><th>#</th><th>Student</th><th>Roll No.</th><th>Attendance %</th><th>Today's Status</th></tr></thead><tbody id="attendanceTable"></tbody></table></div></div></section>
+      <section id="subjects" class="page"><div class="page-tools"><div><h2>Subjects</h2><p>Academic subjects and attendance</p></div><button class="primary-btn" id="addSubjectBtn">+ Add Subject</button></div><div class="subject-grid" id="subjectGrid"></div></section>
+      <section id="faculty" class="page"><div class="page-tools"><div><h2>Faculty</h2><p>Manage teaching staff</p></div><button class="primary-btn" id="addFacultyBtn">+ Add Faculty</button></div><div class="faculty-grid" id="facultyGrid"></div></section>
+      <section id="timetable" class="page"><div class="page-tools"><div><h2>Class Timetable</h2><p>Weekly lecture schedule</p></div></div><div class="card"><div class="timetable" id="timetableGrid"></div></div></section>
+      <section id="notes" class="page"><div class="page-tools"><div><h2>College Notes</h2><p>Quickly access notes for your current subjects</p></div><button class="primary-btn" id="addNoteBtn">+ Add Note</button></div><div class="notes-toolbar"><input type="search" id="noteSearch" placeholder="Search notes by subject or topic..."><select id="noteFilter"><option>All Subjects</option><option>Data Structures</option><option>Operating System</option><option>DBMS</option><option>Computer Networks</option></select></div><div class="notes-grid" id="notesGrid"></div></section>
+      <section id="marks" class="page"><div class="page-tools"><div><h2>Test Marks</h2><p>View student test performance</p></div><button class="primary-btn" id="addMarksBtn">+ Add Marks</button></div><div class="notes-toolbar"><input type="search" id="marksSearch" placeholder="Search student or roll number..."></div><div class="card"><div class="table-wrapper"><table><thead><tr><th>Student</th><th>Roll No.</th><th>Data Structures</th><th>Operating System</th><th>DBMS</th><th>Total</th><th>Percentage</th><th>Grade</th></tr></thead><tbody id="marksTable"></tbody></table></div></div></section>
+      <section id="holidays" class="page"><div class="page-tools"><div><h2>Semester Holidays</h2><p>Academic calendar and upcoming breaks</p></div><button class="primary-btn" id="addHolidayBtn">+ Add Holiday</button></div><div class="holiday-grid" id="holidayGrid"></div></section>
+      <section id="reports" class="page"><div class="page-tools"><div><h2>Attendance Reports</h2><p>Analyze attendance performance</p></div><button class="primary-btn" id="downloadBtn">↓ Download Report</button></div><div class="report-grid"><div class="report-card"><span>Overall Attendance</span><strong>82.5%</strong><small>Academic Year 2026–27</small></div><div class="report-card"><span>Students Above 75%</span><strong>102</strong><small>85% of total students</small></div><div class="report-card warning-card"><span>Low Attendance</span><strong>18</strong><small>Students below 75%</small></div></div><div class="card"><div class="card-header"><div><h3>Attendance Performance</h3><p>Class-wise attendance</p></div></div><div class="performance-list" id="performanceList"></div></div></section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
